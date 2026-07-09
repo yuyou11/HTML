@@ -1,0 +1,387 @@
+/* ================================================
+   ===== 全局重置与基础样式（Global Reset & Base）=====
+   ================================================ */
+
+/* 
+   * 通配符选择器：选中页面上的 "所有" 元素
+   *::before 和 *::after 选中所有元素的伪元素（前后装饰）
+   这里的作用是清除浏览器自带的默认样式，让所有元素从零开始
+*/
+*,
+*::before,
+*::after {
+    margin: 0;           /* 清除所有元素的外边距 */
+    padding: 0;          /* 清除所有元素的内边距 */
+    box-sizing: border-box;  /* 让元素的宽度/高度包含 padding 和 border，方便布局 */
+}
+
+/* <html> 根元素样式 */
+html {
+    scroll-behavior: smooth;  /* 点击锚点链接时平滑滚动，而不是瞬间跳转 */
+    font-size: 16px;          /* 设置基础字体大小为 16 像素（1rem = 16px） */
+}
+
+/* <body> 页面主体样式 */
+body {
+    /* 字体栈：优先使用系统字体，依次备选，最后"Noto Sans SC"是谷歌的简体中文字体 */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+    line-height: 1.6;         /* 行高为字体大小的 1.6 倍，让文字有呼吸感 */
+    color: #333;              /* 文字颜色为深灰色（接近黑色但更柔和） */
+    /* 背景渐变：135度方向，从浅灰蓝渐变到淡灰紫 */
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;        /* 最小高度 = 100% 视口高度，保证背景铺满整个屏幕 */
+}
+
+/* <a> 超链接样式 */
+a {
+    text-decoration: none;    /* 去掉链接默认的下划线 */
+    color: inherit;           /* 链接颜色继承父元素的颜色 */
+    transition: color 0.3s ease;  /* 颜色变化时有 0.3 秒的平滑过渡动画 */
+}
+
+/* <ul> 无序列表样式 */
+ul {
+    list-style: none;         /* 去掉列表项前面的圆点符号 */
+}
+
+/* ================================================
+   ===== Header 页眉区域 =====
+   ================================================ */
+
+/* <header> 页眉容器 */
+header {
+    /* 背景渐变：135度方向，从紫色(#667eea)渐变到深紫(#764ba2) */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;              /* 文字颜色为白色 */
+    padding: 2rem 1rem;       /* 上下内边距 2rem(32px)，左右内边距 1rem(16px) */
+    text-align: center;       /* 内部文字水平居中 */
+    /* 盒子阴影：x偏移0, y偏移4px, 模糊15px, 半透明黑色 */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: relative;       /* 设置为相对定位，为子元素的绝对定位提供参考 */
+    overflow: hidden;         /* 超出容器的内容隐藏（用于容纳光晕动画） */
+}
+
+/* header::before — 伪元素，在 header 内部创建一个装饰层（光晕效果） */
+header::before {
+    content: '';              /* 必须有 content 才能显示伪元素，这里为空字符串 */
+    position: absolute;       /* 绝对定位，相对于父级 header */
+    top: -100%;               /* 从上方偏移 -100%，让光晕超出顶部更多 */
+    left: -100%;              /* 从左侧偏移 -100%，让光晕超出左侧更多 */
+    width: 300%;              /* 宽度设为父级的 3 倍（更大，移动范围更广） */
+    height: 300%;             /* 高度设为父级的 3 倍 */
+    /* 径向渐变背景：从中心放射，亮白色光晕 → 淡金色光芒 → 完全透明 */
+    background: radial-gradient(
+        circle at 30% 50%,
+        rgba(255, 255, 255, 0.4) 0%,
+        rgba(255, 215, 100, 0.15) 30%,
+        transparent 70%
+    );
+    animation: headerShine 4s ease-in-out infinite;  /* 应用光晕动画，4秒循环 */
+}
+
+/* 定义光晕动画：让光晕在 header 上来回扫动，像探照灯一样 */
+@keyframes headerShine {
+    0%   { transform: translate(-30%, -30%); }   /* 起始：左上角 */
+    25%  { transform: translate(10%, -20%); }    /* 移到右上 */
+    50%  { transform: translate(30%, 10%); }     /* 移到右下 */
+    75%  { transform: translate(-10%, 20%); }    /* 移到左下 */
+    100% { transform: translate(-30%, -30%); }   /* 回到左上 */
+}
+
+/* header 内部的 h1 标题 */
+header h1 {
+    font-size: 2.5rem;        /* 字体大小 2.5rem = 40px */
+    font-weight: 700;         /* 字体粗细 700 = 粗体（bold） */
+    letter-spacing: 2px;      /* 字母间距 2px，让标题更舒展 */
+    position: relative;       /* 相对定位，让 z-index 生效，使标题显示在伪元素"上方" */
+    z-index: 1;               /* 层级设为 1，高于伪元素的默认层级 0 */
+    /* 文字阴影：x偏移2px, y偏移2px, 模糊4px, 半透明黑色，增加立体感 */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    /* 应用淡入动画：0.8秒完成，ease-out缓出（先快后慢） */
+    animation: fadeInDown 0.8s ease-out;
+}
+
+/* ================================================
+   ===== 导航栏（Navigation）=====
+   ================================================ */
+
+/* <nav> 导航容器 */
+nav {
+    margin-top: 1.5rem;       /* 上外边距 1.5rem(24px)，与标题拉开距离 */
+    position: relative;       /* 相对定位 */
+    z-index: 1;               /* 层级1，确保导航在伪元素上方 */
+}
+
+/* nav 内部的 ul 列表——用弹性盒子布局水平排列 */
+nav ul {
+    display: flex;            /* 弹性盒子布局，子元素默认水平排列 */
+    justify-content: center;  /* 水平居中 */
+    gap: 0.5rem;              /* 子元素之间的间距 0.5rem(8px) */
+    flex-wrap: wrap;          /* 空间不够时自动换行 */
+}
+
+/* nav > ul > li > a 导航链接按钮 */
+nav ul li a {
+    display: inline-block;    /* 行内块级元素，既能设置宽高又不独占一行 */
+    padding: 0.6rem 1.5rem;   /* 上下内边距 0.6rem，左右内边距 1.5rem */
+    border-radius: 25px;      /* 圆角 25px，形成胶囊/药丸形状 */
+    color: #fff;              /* 白色文字 */
+    font-weight: 500;         /* 字重 500 = medium 中等粗细 */
+    font-size: 1rem;          /* 字体大小 1rem = 16px */
+    background: rgba(255, 255, 255, 0.15);  /* 白色半透明背景，实现"毛玻璃"效果的基础 */
+    backdrop-filter: blur(5px);  /* 背景模糊 5px，真正的毛玻璃效果 */
+    border: 1px solid rgba(255, 255, 255, 0.2);  /* 半透明白色边框 */
+    transition: all 0.3s ease;    /* 所有属性变化时 0.3 秒平滑过渡 */
+}
+
+/* 导航链接的"悬停"状态（鼠标放上去时） */
+nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.3);  /* 背景变得更不透明 */
+    transform: translateY(-2px);  /* 向上移动 2 像素，浮起效果 */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);  /* 添加阴影，增强立体感 */
+}
+
+/* 导航链接的"点击"状态（鼠标按下时） */
+nav ul li a:active {
+    transform: translateY(0);   /* 回到原始位置，模拟按下反弹效果 */
+}
+
+/* ================================================
+   ===== Main 主内容区布局（使用 CSS Grid）=====
+   ================================================ */
+
+/* <main> 主内容容器 */
+main {
+    max-width: 1200px;        /* 最大宽度 1200px，大屏幕时不会太宽 */
+    margin: 2rem auto;        /* 上下外边距 2rem，左右 auto 实现水平居中 */
+    padding: 0 1rem;          /* 左右内边距 1rem(16px)，小屏幕时不会贴边 */
+    display: grid;            /* 使用 CSS Grid 网格布局 */
+    grid-template-columns: 1fr 300px;  /* 两列：第一列占剩余空间(1fr)，第二列固定300px */
+    grid-template-rows: auto auto;      /* 两行：高度由内容自动决定 */
+    gap: 1.5rem;              /* 网格项目之间的间距 1.5rem */
+}
+
+/* ================================================
+   ===== Section 区块 =====
+   ================================================ */
+
+/* <section> 区块卡片 */
+section {
+    background: #fff;         /* 白色背景 */
+    border-radius: 12px;      /* 圆角 12px */
+    padding: 2rem;            /* 内边距 2rem(32px) */
+    /* 盒子阴影：x0, y2px, 模糊12px, 半透明黑色，微妙的立体感 */
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease;  /* 阴影变化过渡动画 */
+    animation: fadeInUp 0.6s ease-out; /* 从下往上的淡入动画，0.6秒 */
+}
+
+/* section 悬停时阴影加深，提升交互感 */
+section:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* section 中的 h2 标题 */
+section h2 {
+    font-size: 1.5rem;        /* 字体大小 1.5rem = 24px */
+    color: #667eea;           /* 紫色调，与 header 渐变起始色一致 */
+    margin-bottom: 1rem;      /* 下外边距 1rem */
+    padding-bottom: 0.5rem;   /* 下内边距 0.5rem，让下划线和文字有间距 */
+    border-bottom: 3px solid #667eea;  /* 底部边框 3px 实线紫色，作为下划线装饰 */
+    display: inline-block;    /* 行内块，让下划线只包裹文字宽度，不占整行 */
+}
+
+/* section 中的段落文字 */
+section p {
+    font-size: 1.05rem;       /* 稍大一点的字体 1.05rem */
+    color: #555;              /* 中灰色，比主体文字稍浅 */
+    line-height: 1.8;         /* 较大的行高 1.8，便于阅读 */
+}
+
+/* ================================================
+   ===== Article 文章区域 =====
+   ================================================ */
+
+/* <article> 文章卡片（和 section 类似，但颜色不同以示区分） */
+article {
+    background: #fff;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease;
+    /* fadeInUp 动画，延迟 0.2 秒执行，both 表示保持起始/结束状态 */
+    animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+
+article:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* article 中的 h2 使用紫色系的另一种颜色(#764ba2) */
+article h2 {
+    font-size: 1.5rem;
+    color: #764ba2;           /* 偏紫色的深紫，与 header 渐变结束色一致 */
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid #764ba2;
+    display: inline-block;
+}
+
+article p {
+    font-size: 1.05rem;
+    color: #555;
+    line-height: 1.8;
+}
+
+/* ================================================
+   ===== Aside 侧边栏 =====
+   ================================================ */
+
+/* <aside> 侧边栏卡片 */
+aside {
+    background: #fff;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    grid-row: span 2;         /* 在 Grid 布局中跨越 2 行，让侧边栏与 section + article 等高 */
+    animation: fadeInUp 0.6s ease-out 0.4s both;  /* 动画延迟 0.4 秒，最后出现 */
+    transition: box-shadow 0.3s ease;
+}
+
+aside:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* aside 中的 h3 标题（比 h2 小一级） */
+aside h3 {
+    font-size: 1.2rem;        /* 字体大小 1.2rem = 19.2px */
+    color: #667eea;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px dashed #667eea;  /* 虚线底边，区别于 section 的实线 */
+}
+
+aside p {
+    color: #666;              /* 稍浅的灰色 */
+    line-height: 1.8;
+}
+
+/* ================================================
+   ===== Footer 页脚 =====
+   ================================================ */
+
+/* <footer> 页脚 */
+footer {
+    /* 渐变背景与 header 一致，形成首尾呼应 */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;              /* 白色文字 */
+    text-align: center;       /* 居中 */
+    padding: 1.5rem 1rem;     /* 上下内边距 1.5rem，左右 1rem */
+    margin-top: 2rem;         /* 上外边距 2rem，与主内容区拉开距离 */
+    font-size: 0.95rem;       /* 字体略小 */
+}
+
+footer p {
+    opacity: 0.9;             /* 透明度 0.9，稍微透出背景，更柔和 */
+}
+
+/* ================================================
+   ===== 动画关键帧定义（Keyframes）=====
+   ================================================ */
+
+/* "从上往下淡入"动画 */
+@keyframes fadeInDown {
+    from {                           /* 动画起始状态 */
+        opacity: 0;                  /* 完全透明（看不见） */
+        transform: translateY(-20px); /* 从上方 20px 位置开始 */
+    }
+    to {                             /* 动画结束状态 */
+        opacity: 1;                  /* 完全不透明 */
+        transform: translateY(0);    /* 回到原始位置 */
+    }
+}
+
+/* "从下往上淡入"动画 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);  /* 从下方 20px 位置开始 */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================================
+   ===== 响应式设计（Responsive Design）=====
+   ===== 让页面在不同屏幕大小下都好看 =====
+   ================================================ */
+
+/* ———— 平板设备（屏幕宽度 ≤ 768px） ———— */
+@media screen and (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;      /* 标题字体缩小到 2rem(32px) */
+    }
+
+    main {
+        grid-template-columns: 1fr;  /* 网格变为单列布局，侧边栏移到下方 */
+    }
+
+    aside {
+        grid-row: auto;       /* 取消跨行，变为普通流式排列 */
+    }
+
+    nav ul li a {
+        padding: 0.5rem 1.2rem;   /* 导航按钮内边距缩小 */
+        font-size: 0.9rem;         /* 导航字体缩小 */
+    }
+
+    /* 所有卡片的 padding 统一缩小 */
+    section,
+    article,
+    aside {
+        padding: 1.5rem;
+    }
+}
+
+/* ———— 手机设备（屏幕宽度 ≤ 480px） ———— */
+@media screen and (max-width: 480px) {
+    html {
+        font-size: 14px;      /* 根字体缩小到 14px，所有 rem 单位跟着缩小 */
+    }
+
+    header {
+        padding: 1.5rem 1rem; /* header 内边距缩小 */
+    }
+
+    header h1 {
+        font-size: 1.6rem;    /* 标题进一步缩小 */
+    }
+
+    nav ul {
+        flex-direction: column;  /* 导航改为垂直排列 */
+        align-items: center;     /* 居中 */
+    }
+
+    nav ul li a {
+        width: 200px;          /* 导航按钮固定宽度 */
+        text-align: center;    /* 文字居中 */
+    }
+
+    main {
+        margin: 1rem auto;     /* 缩小上下外边距 */
+        gap: 1rem;             /* 缩小间距 */
+    }
+
+    section,
+    article,
+    aside {
+        padding: 1rem;         /* 卡片内边距进一步缩小 */
+    }
+
+    section h2,
+    article h2 {
+        font-size: 1.3rem;     /* 标题字体缩小 */
+    }
+}

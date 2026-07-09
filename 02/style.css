@@ -1,0 +1,128 @@
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+ul {
+    list-style: none;
+}
+header {
+    background: linear-gradient(135deg, #1e77a0 0%, #00d894 100%);
+    color: #ffffff;
+    padding: 2rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200vh;
+    height: 200vh;
+    background: radial-gradient(
+        circle at top left,
+        rgba(255, 255, 255, 0.7) 0%,
+        transparent 50%
+    );
+    animation: ripple 3s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes ripple {
+    0% {
+        transform: scale(0.3);
+        opacity: 0.1;
+        transform-origin: top left;
+    }
+    15% {
+        opacity: 0.7;
+        transform-origin: top left;
+    }
+    50% {
+        transform: scale(1.4);
+        opacity: 0.25;
+        transform-origin: top left;
+    }
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+        transform-origin: top left;
+    }
+}
+header h1 {
+    font-size: 2.5rem;        /* 字体大小 2.5rem = 40px */
+    font-weight: 700;         /* 字体粗细 700 = 粗体（bold） */
+    letter-spacing: 2px;      /* 字母间距 2px，让标题更舒展 */
+    position: relative;       /* 相对定位，让 z-index 生效，使标题显示在伪元素"上方" */
+    z-index: 1;               /* 层级设为 1，高于伪元素的默认层级 0 */
+    /* 文字阴影：x偏移2px, y偏移2px, 模糊4px, 半透明黑色，增加立体感 */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    /* 应用淡入动画：0.8秒完成，ease-out缓出（先快后慢） */
+    animation: fadeInDown 0.8s ease-out;
+}
+@keyframes fadeInDown {
+    from {                           /* 动画起始状态 */
+        opacity: 0;                  /* 完全透明（看不见） */
+        transform: translateY(-20px); /* 从上方 20px 位置开始 */
+    }
+    to {                             /* 动画结束状态 */
+        opacity: 1;                  /* 完全不透明 */
+        transform: translateY(0);    /* 回到原始位置 */
+    }
+}
+nav {
+    margin-top: 1.5rem;       /* 上外边距 1.5rem(24px)，与标题拉开距离 */
+    position: relative;       /* 相对定位 */
+    z-index: 1;               /* 层级1，确保导航在伪元素上方 */
+}
+
+/* nav 内部的 ul 列表——用弹性盒子布局水平排列 */
+nav ul {
+    display: flex;            /* 弹性盒子布局，子元素默认水平排列 */
+    justify-content: center;  /* 水平居中 */
+    gap: 0.5rem;              /* 子元素之间的间距 0.5rem(8px) */
+    flex-wrap: wrap;          /* 空间不够时自动换行 */
+}
+
+/* nav > ul > li > a 导航链接按钮 */
+nav ul li a {
+    display: inline-block;    /* 行内块级元素，既能设置宽高又不独占一行 */
+    padding: 0.6rem 1.5rem;   /* 上下内边距 0.6rem，左右内边距 1.5rem */
+    border-radius: 25px;      /* 圆角 25px，形成胶囊/药丸形状 */
+    color: #fff;              /* 白色文字 */
+    font-weight: 500;         /* 字重 500 = medium 中等粗细 */
+    font-size: 1rem;          /* 字体大小 1rem = 16px */
+    background: rgba(255, 255, 255, 0.15);  /* 白色半透明背景，实现"毛玻璃"效果的基础 */
+    backdrop-filter: blur(5px);  /* 背景模糊 5px，真正的毛玻璃效果 */
+    border: 1px solid rgba(255, 255, 255, 0.2);  /* 半透明白色边框 */
+    transition: all 0.3s ease;    /* 所有属性变化时 0.3 秒平滑过渡 */
+}
+
+/* 导航链接的"悬停"状态（鼠标放上去时） */
+nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.3);  /* 背景变得更不透明 */
+    transform: translateY(-2px);  /* 向上移动 2 像素，浮起效果 */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);  /* 添加阴影，增强立体感 */
+}
+
+/* 导航链接的"点击"状态（鼠标按下时） */
+nav ul li a:active {
+    transform: translateY(0);   /* 回到原始位置，模拟按下反弹效果 */
+}
