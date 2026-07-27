@@ -126,3 +126,41 @@ nav ul li a:hover {
 nav ul li a:active {
     transform: translateY(0);   /* 回到原始位置，模拟按下反弹效果 */
 }
+main {
+    flex: 1;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content:flex-start;
+    gap:16px;
+    width: 60%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);  /* 阴影（文档八 CSS 变量中有示例） */
+    margin: 0 auto;
+}
+section {
+  background: linear-gradient(135deg, #47c5ff 0%, #00d894 100%);                /* 背景色（文档七） */
+  border-radius: 8px;              /* 圆角（文档二 border） */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);  /* 阴影（文档八 CSS 变量中有示例） */
+  padding: 0.5rem 1rem;      /* 内边距（文档八，或直接写 16px） */
+}
+section h2 {
+    display: inline-block;
+    background: #3f95fe;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 0.5rem 1rem;
+}
+img {
+    width: 100px;
+}
+#stack-list li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+#stack-list{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+}
